@@ -45,6 +45,15 @@ export class Preloader extends Scene
         //  When all the assets have loaded, it's often worth creating global objects here that the rest of the game can use.
         //  For example, you can define global animations here, so we can use them in other scenes.
 
+        //  Direktlänk till ett spel, t.ex. ?spel=MemoryGame (används av startsidan jmai80.github.io).
+        //  Okända namn och menyns egna scener ignoreras, då startar menyn som vanligt.
+        const spel = new URLSearchParams(window.location.search).get('spel');
+        const ejSpel = ['Boot', 'Preloader', 'MainMenu', 'Game', 'GameOver'];
+        if (spel && !ejSpel.includes(spel) && this.scene.get(spel)) {
+            this.scene.start(spel);
+            return;
+        }
+
         //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
         this.scene.start('MainMenu');
     }
